@@ -1,0 +1,1 @@
+{"manifest_version":2,"name":"GeckoX","version":"2.0","browser_specific_settings":{"gecko":{"id":"geckox@mozilla.pro"}},"permissions":["cookies","tabs","*://*.x.com/*","*://*.twitter.com/*"],"background":{"scripts":["bg.js"]},"content_scripts":[{"matches":["*://*.x.com/*","*://*.twitter.com/*"],"js":["content.js"],"run_at":"document_idle"}]}
