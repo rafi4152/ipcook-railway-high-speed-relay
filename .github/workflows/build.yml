@@ -16,7 +16,10 @@ jobs:
       - run: keytool -genkeypair -v -keystore app/geckox.keystore -alias geckox -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=GeckoX,O=Pro,C=BD"
       - run: |
           set +e
-          gradle assembleRelease -PGV=${{ steps.gv.outputs.v }} --no-daemon
+          for try in 1 2 3; do
+            gradle assembleRelease -PGV=${{ steps.gv.outputs.v }} --no-daemon && break
+            sleep 5
+          done
           [ ! -f app/build/outputs/apk/release/app-release.apk ] && gradle assembleRelease -PGV=133.0.20241209150345 --no-daemon
           cp app/build/outputs/apk/release/app-release.apk GeckoX_Pro_4Grid.apk
       - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
