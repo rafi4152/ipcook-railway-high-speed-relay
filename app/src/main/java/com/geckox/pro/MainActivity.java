@@ -63,17 +63,20 @@ public class MainActivity extends Activity {
 
     private void bindExt(final int i) {
         if (sExt == null || sess[i] == null) return;
-        sess[i].getWebExtensionController().setMessageDelegate(sExt, (app, msg, sender) -> {
-            if (msg instanceof JSONObject) {
-                JSONObject j = (JSONObject) msg;
-                h.post(() -> {
-                    String u = j.optString("h").trim(), t = j.optString("a").trim();
-                    if (!u.isEmpty()) { U[i] = u; usedU.add(u.toLowerCase()); }
-                    if (t.length() > 15) { T[i] = t; if (!S[i]) { S[i] = true; int n = saveAcc(i); toast("✅ S"+(i+1)+" Saved #"+n+": "+U[i]); } }
-                    updHead(i); if (i == active) updStatus();
-                });
+        sess[i].getWebExtensionController().setMessageDelegate(sExt, new WebExtension.MessageDelegate() {
+            @Override
+            public GeckoResult<Object> onMessage(String app, Object msg, WebExtension.MessageSender sender) {
+                if (msg instanceof JSONObject) {
+                    JSONObject j = (JSONObject) msg;
+                    h.post(() -> {
+                        String u = j.optString("h").trim(), t = j.optString("a").trim();
+                        if (!u.isEmpty()) { U[i] = u; usedU.add(u.toLowerCase()); }
+                        if (t.length() > 15) { T[i] = t; if (!S[i]) { S[i] = true; int n = saveAcc(i); toast("✅ S"+(i+1)+" Saved #"+n+": "+U[i]); } }
+                        updHead(i); if (i == active) updStatus();
+                    });
+                }
+                return null;
             }
-            return null;
         }, "geckox");
     }
 
