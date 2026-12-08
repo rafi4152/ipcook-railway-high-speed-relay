@@ -23,7 +23,6 @@ org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
 org.gradle.parallel=true
 org.gradle.caching=true
 android.useAndroidX=true
-android.enableJetifier=true
 EOF
 
 cp "$HOME/xbulk_deploy.sh" "$PROJ/xbulk_deploy.sh"

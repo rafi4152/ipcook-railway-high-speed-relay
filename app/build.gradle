@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace 'com.xbulk.v1'
-    compileSdk 36
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.xbulk.v1"
