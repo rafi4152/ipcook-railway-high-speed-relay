@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "XBulk Gecko Bridge",
+  "version": "1.0",
+  "applications": {
+    "gecko": {
+      "id": "xbulk@engine.v1",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "cookies",
+    "tabs",
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "geckoViewAddons",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.x.com/*", "*://*.twitter.com/*"],
+      "js": ["auto_engine.js", "content_bridge.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
