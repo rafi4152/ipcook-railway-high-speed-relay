@@ -1,9 +1,12 @@
-name: Build X Bulk v1 Gecko APK
+name: Build & Auto-Release X Bulk v1 APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -21,13 +24,33 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
 
       - name: Build Signed Release APK
         run: gradle assembleRelease --no-daemon --stacktrace
 
-      - name: Upload XBulk-v1-Gecko-arm64.apk
+      - name: Rename APK for Direct Download
+        run: |
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_PATH" XBulk-v1-Gecko-arm64.apk
+
+      - name: Upload Action Artifact
         uses: actions/upload-artifact@v4
         with:
           name: XBulk-v1-Gecko-arm64
-          path: app/build/outputs/apk/release/*.apk
+          path: XBulk-v1-Gecko-arm64.apk
+
+      - name: Publish Auto GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-latest
+          name: "💵 X Bulk v1 (GeckoView 161.0 + 162.2M FPs)"
+          body: |
+            ### 🚀 X Bulk v1 — Mozilla GeckoView Edition
+            - **Engine:** Mozilla GeckoView 161.0 (arm64-v8a)
+            - **Fingerprints:** 162,201,600+ Authentic Non-Fake Profiles
+            - **Grid & Vault:** 1G–16G Dynamic Grid + Auto HttpOnly Token Export
+            - **Direct APK:** নিচের Assets থেকে সরাসরি `XBulk-v1-Gecko-arm64.apk` ডাউনলোড করুন।
+          files: XBulk-v1-Gecko-arm64.apk
+          prerelease: false
+          make_latest: true
