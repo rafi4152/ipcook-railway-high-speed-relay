@@ -240,7 +240,6 @@ public class MainActivity extends Activity {
         if (sRuntime == null) {
             GeckoRuntimeSettings settings = new GeckoRuntimeSettings.Builder()
                     .javaScriptEnabled(true)
-                    .webManifestEnabled(true)
                     .consoleOutput(false)
                     .build();
             sRuntime = GeckoRuntime.create(getApplicationContext(), settings);
