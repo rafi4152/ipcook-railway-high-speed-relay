@@ -108,9 +108,13 @@ async function harvestAllStores(manual, requestedSlot) {
 
     let foundForRequested = false;
     for (const sid of Object.keys(byStore)) {
-      // STRICT 1-TO-1 MAPPING: Never guess slotIdx from container number!
-      if (typeof storeToSlot[sid] !== "number" || storeToSlot[sid] < 0) continue;
-      const slotIdx = storeToSlot[sid];
+      let slotIdx = (typeof storeToSlot[sid] === "number" && storeToSlot[sid] >= 0) ? storeToSlot[sid] : -1;
+      if (slotIdx === -1) {
+        const cm = sid.match(/(\d+)$/);
+        if (cm) slotIdx = Math.max(0, (parseInt(cm[1], 10) - 1) % 8);
+        else if (typeof requestedSlot === "number" && requestedSlot >= 0) slotIdx = requestedSlot;
+        else continue;
+      }
       const jar = byStore[sid];
       if (jar.auth_token && jar.auth_token.length >= 20) {
         if (slotIdx === requestedSlot) foundForRequested = true;

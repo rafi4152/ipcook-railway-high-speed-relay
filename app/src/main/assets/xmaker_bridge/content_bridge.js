@@ -2,7 +2,7 @@
   if (window.__XMAKER_P13_CORE) return;
   window.__XMAKER_P13_CORE = true;
   window.__XM_LOGS = ["[P1.3] Exact Handle Lock + Privacy + 5-10 Topics + 50+ Follow Ready"];
-  window.__XM_SLOT = -1;
+  window.__XM_SLOT = parseInt(sessionStorage.getItem("__xm_slot_idx") || "-1", 10);
   window.__XM_BOT_ON = true;
   window.__XM_STOP = false;
   window.__XM_RUNNING = false;
@@ -499,12 +499,14 @@
           logStep("Step 8: Followed " + followedCount + " Accounts");
         }
 
-        // Advance Next / Sign up / Continue / Skip
-        if (nInp || eInp || sels.length >= 3 || otpBoxes.length || pInp || uInp || /customize|create your account|privacy preferences|interests|follow|notifications|find people/i.test(txt)) {
-          const nxt = document.querySelector('[data-testid="ocfEnterTextNextButton"]:not([disabled])')
+        // Advance Next / Sign up / Continue / Skip (Includes Profile Pic & Passkey!)
+        if (nInp || eInp || sels.length >= 3 || otpBoxes.length || pInp || uInp || /customize|create your account|privacy preferences|profile picture|avatar|passkey|security key|interests|follow|notifications|find people/i.test(txt)) {
+          const nxt = document.querySelector('[data-testid="ocfSelectAvatarSkipForNowButton"]')
+            || document.querySelector('[data-testid="ocfPasskeySkipButton"]')
+            || document.querySelector('[data-testid="ocfEnterTextNextButton"]:not([disabled])')
             || document.querySelector('[data-testid="ocfSettingsListNextButton"]:not([disabled])')
             || document.querySelector('[data-testid="ocfSignupNextLink"]')
-            || els.find(b => !b.disabled && b.getAttribute("aria-disabled") !== "true" && /^(next|sign up|continue|skip for now)$/i.test((b.innerText || "").trim()));
+            || els.find(b => !b.disabled && b.getAttribute("aria-disabled") !== "true" && /^(next|sign up|continue|skip for now|not now)$/i.test((b.innerText || "").trim()));
           if (nxt) {
             humanTap(nxt);
             logStep("Advance -> " + (nxt.innerText || "Next").trim());
@@ -538,8 +540,9 @@
       port = browser.runtime.connectNative("browser");
       port.onMessage.addListener((msg) => {
         if (!msg || !msg.cmd) return;
-        if (typeof msg.slotIdx === "number") {
+        if (typeof msg.slotIdx === "number" && msg.slotIdx >= 0) {
           window.__XM_SLOT = msg.slotIdx;
+          try { sessionStorage.setItem("__xm_slot_idx", String(msg.slotIdx)); } catch (e) {}
         }
         if (typeof msg.botOn === "boolean") window.__XM_BOT_ON = msg.botOn;
         if (typeof msg.zoomPct === "number") applyEqualizerZoom(msg.zoomPct);

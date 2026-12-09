@@ -1,4 +1,4 @@
-name: Build X Maker 1.0 Patch 1.3 (~78MB Direct APK)
+name: Build X Maker 1.0 Patch 1.4 (~78MB Direct APK)
 
 on:
   push:
@@ -30,26 +30,26 @@ jobs:
         run: |
           gradle assembleRelease --no-daemon --stacktrace
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          cp "$APK_PATH" XMaker-1.0-P1.3-arm64.apk
-          ls -lh XMaker-1.0-P1.3-arm64.apk
+          cp "$APK_PATH" XMaker-1.0-P1.4-arm64.apk
+          ls -lh XMaker-1.0-P1.4-arm64.apk
 
       - name: Upload ~78MB APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: XMaker-1.0-P1.3-arm64-apk
-          path: XMaker-1.0-P1.3-arm64.apk
+          name: XMaker-1.0-P1.4-arm64-apk
+          path: XMaker-1.0-P1.4-arm64.apk
 
       - name: Publish GitHub Release (~78MB APK)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0-patch1.3
-          name: "💵 X Maker 1.0 Patch 1.3 (~78MB Direct APK | 3D DJ UI + 36-Band EQ + Exact Vault)"
+          tag_name: v1.0-patch1.4
+          name: "💵 X Maker 1.0 Patch 1.4 (~78MB Direct APK | 3D DJ UI + 36-Band EQ + Exact Vault)"
           body: |
-            ### 🚀 X Maker 1.0 — Patch 1.3
+            ### 🚀 X Maker 1.0 — Patch 1.4
             - **✅ Exact 1-to-1 Username & Auto-Vault Sync:** প্রোফাইলে যে ইউজারনেম তৈরি হবে, হুবহু সেটাই অটোমেটিক ভল্ট ও শিটে সেভ হবে।
             - **🔄 5x Face Captcha Auto-Reset + Popup:** কোড সেন্ড হওয়ার আগে Face Captcha আসলে টানা ৫ বার অটো-রিসেট করে ট্রাই করবে, তারপর পপআপে জিজ্ঞেস করবে আরও ট্রাই করবে কি না।
             - **🎯 Privacy Preferences + 5–10 Topics + 50+ Follow:** Privacy Preferences-এ Continue চেপে ৫–১০টি র‍্যান্ডম টপিক সিলেক্ট করবে এবং স্ক্রল করে ৫০+ ফলো (লিমিট আসা পর্যন্ত) করবে।
             - **🎛️ 3D Modern DJ Lighting + 36-Band Equalizer + 📜 Custom Scripts:** কোণায় কোণায় ডিজে লাইটিং, ক্লিক সাউন্ড-ভাইব্রেশন, ৩৬ ব্যান্ডের ইকুয়ালাইজার এবং কাস্টম বুকমার্কলেট/স্ক্রিপ্ট রানার যুক্ত।
-          files: XMaker-1.0-P1.3-arm64.apk
+          files: XMaker-1.0-P1.4-arm64.apk
           prerelease: false
           make_latest: true
