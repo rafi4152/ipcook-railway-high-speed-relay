@@ -1,0 +1,58 @@
+name: Build X Maker 1.0 Patch 1.5 (~35MB Hard-7z)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Build & Hard-Compress with 7z LZMA2 (~35MB)
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_PATH" XMaker-1.0-P1.5-arm64.apk
+          7z a -t7z -mx=9 -m0=lzma2 -md=64m -mfb=273 -ms=on XMaker-1.0-P1.5-arm64.7z XMaker-1.0-P1.5-arm64.apk
+          ls -lh XMaker-1.0-P1.5-arm64.apk XMaker-1.0-P1.5-arm64.7z
+
+      - name: Upload ~35MB 7z Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XMaker-1.0-P1.5-arm64-7z
+          path: XMaker-1.0-P1.5-arm64.7z
+          compression-level: 0
+
+      - name: Publish GitHub Release (~35MB Hard-7z)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-patch1.5
+          name: "💵 X Maker 1.0 Patch 1.5 (~35MB Hard-7z | Clipboard 500+ Mail Sheet + GoLogin + DJ Dance)"
+          body: |
+            ### 🚀 X Maker 1.0 — Patch 1.5 (Master Edition)
+            - **📦 ~35MB Hard-Compressed `.7z`:** ZArchiver দিয়ে এক্সট্রাক্ট করে ইনস্টল করুন।
+            - **✉️ Clipboard 500+ Email Sheet (`Pending Queue` vs `Created / Used`):** এক ক্লিকে ক্লিপবোর্ড পেস্ট, সিরিয়াল ৪-বাই-৪ ব্যাচ এবং ডুপ্লিকেট ইমেইল ব্লক।
+            - **🛡️ GoLogin Anti-Detect (`🛡️ GL`):** WebRTC লিক ব্লক, `navigator.webdriver` ক্লিন এবং অপশনাল Canvas/Audio প্রোটেকশন।
+            - **🎛️ All-Button 3D DJ Dance + Periodic Theme Shift + Gamified XP:** প্রতিটি বাটন ও অক্ষরে লাইটিং-ড্যান্স এবং প্রতি অ্যাকাউন্টে +100 XP।
+          files: XMaker-1.0-P1.5-arm64.7z
+          prerelease: false
+          make_latest: true

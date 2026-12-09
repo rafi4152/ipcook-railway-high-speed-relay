@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "XMaker 1.0 Patch 1.5 Bridge",
+  "version": "1.5",
+  "applications": {
+    "gecko": {
+      "id": "xmaker@core.v1",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "cookies",
+    "tabs",
+    "webRequest",
+    "webRequestBlocking",
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "geckoViewAddons",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_bridge.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
