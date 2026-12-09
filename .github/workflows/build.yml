@@ -1,0 +1,55 @@
+name: Build X Maker 1.0 Final (<100MB APK)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Build Direct Compressed APK (~78MB, <100MB)
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_PATH" XMaker-1.0-Final-arm64.apk
+          ls -lh XMaker-1.0-Final-arm64.apk
+
+      - name: Upload ~78MB APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XMaker-1.0-Final-arm64-apk
+          path: XMaker-1.0-Final-arm64.apk
+
+      - name: Publish GitHub Release (~78MB Direct APK)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-final
+          name: "💵 X Maker 1.0 Final (~78MB Direct APK | Exact @Username + 1-Shot Topics + Crisp HD UI)"
+          body: |
+            ### 🚀 X Maker 1.0 — Final Release (~78MB Direct APK)
+            - **📦 ~78MB Direct APK (<100MB):** এক্সট্রাক্ট ছাড়াই সরাসরি ইনস্টল করা যাবে।
+            - **✅ Exact Real `@username` Lock & Immutable Vault:** ইউজারনেম ঘরে ইমেইল বসা বন্ধ করা হয়েছে, আসল `@username` হুবহু ভল্টে সেভ হবে।
+            - **🎯 1-Shot 3–5 Topics & ~20 Follows:** একবারেই ৩–৫টি র‍্যান্ডম টপিক নেবে (আনসিলেক্ট করবে না)।
+            - **🔒 Auto-Keyboard Guard + Crisp HD UI + Master Auto ON/OFF:** নিজে ট্যাপ না করা পর্যন্ত কিবোর্ড উঠবে না, বাটন একদম ক্রিস্প থাকবে এবং অটোমেশন যেকোনো সময় ম্যানুয়ালি ON/OFF করা যাবে।
+          files: XMaker-1.0-Final-arm64.apk
+          prerelease: false
+          make_latest: true
