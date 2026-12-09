@@ -1,0 +1,54 @@
+name: Build X Maker 1.0 Patch 1.1 (~78MB APK)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Build Compressed Signed APK (~78MB)
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_PATH" XMaker-1.0-P1.1-arm64.apk
+          ls -lh XMaker-1.0-P1.1-arm64.apk
+
+      - name: Upload ~78MB APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XMaker-1.0-P1.1-arm64-apk
+          path: XMaker-1.0-P1.1-arm64.apk
+
+      - name: Publish GitHub Release (~78MB APK)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-patch1.1
+          name: "💵 X Maker 1.0 Patch 1.1 (~78MB Direct APK | 2-Row Controls + Full 4-Slot Auto)"
+          body: |
+            ### 🚀 X Maker 1.0 — Patch 1.1
+            - **~78MB Direct APK:** আগের ২০০ MB থেকে কমিয়ে সরাসরি ~৭৮ MB-এর মধ্যে আনা হয়েছে।
+            - **২-লাইনের ফুল ভিজিবল কন্ট্রোল:** `✉️ Mails`, `▶️ Play All`, `📦 U:P:T`, `🔑 Tokens`, `📊 Vault`, `📈 Dash`, `2G/4G/6G` সব বাটন সামনেই থাকবে।
+            - **৪-গ্রিড ক্লিন জুম + ফুল অটো-ফিল:** লগইন পেজ বাইপাস, নাম, ইমেইল, DOB, ভুল OTP অটো-ক্লিয়ার, পাসওয়ার্ড, ক্লিন ইউজারনেম, ৩+ টপিক ও ২৫+ ফলো অটো কাজ করবে।
+          files: XMaker-1.0-P1.1-arm64.apk
+          prerelease: false
+          make_latest: true
