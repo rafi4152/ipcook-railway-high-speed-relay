@@ -654,7 +654,6 @@ public class MainActivity extends Activity {
         // VIEWPORT_MODE_MOBILE + 1.30f density makes X signup full-width & large before account creation!
         GeckoSessionSettings settings = new GeckoSessionSettings.Builder()
                 .contextId("xmaker_slot_" + i)
-                .userAgentOverride(p.userAgent)
                 .viewportMode(desktopMode ? GeckoSessionSettings.VIEWPORT_MODE_DESKTOP : GeckoSessionSettings.VIEWPORT_MODE_MOBILE)
                 .useTrackingProtection(false)
                 .build();

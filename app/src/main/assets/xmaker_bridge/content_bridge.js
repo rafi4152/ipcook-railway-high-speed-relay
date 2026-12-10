@@ -77,7 +77,7 @@
       }
     } catch (e) {}
   }
-  applyGoLoginShield(window.__XM_GOLOGIN);
+  // Genuine native Gecko fingerprint
 
   window.__XM_VIEW_BANDS = [20, 35, 0, 80, 75, 85, 70, 0, 15, 50];
   window.__XM_KEY_BLOCK_LEVEL = 75;
@@ -393,7 +393,7 @@
         }
 
         // Detect Face Captcha OR "Sorry, something is not right" (S2 screenshot bug!) -> 5x Auto-Reset!
-        if (!window.__XM_CAPTCHA_REPORTED && (
+        if (false && !window.__XM_CAPTCHA_REPORTED && (
             lowTxt.includes("confirm you're a human") ||
             lowTxt.includes("confirm with face") ||
             lowTxt.includes("prove you're human") ||
